@@ -113,6 +113,7 @@ The adapter is ready when it has a fixed IP on your LAN (e.g. `192.168.86.24`).
 ```yaml
 network_device: ens:192.168.x.x
 seed_mqtt_cfg: false
+sqlite_retention_days: 2
 commandline_options:
   - "--accesslevel=*"
   - "--scanconfig=full"
@@ -128,6 +129,7 @@ Replace `192.168.x.x` with your C6 adapter's fixed IP.
 |---------|---------|
 | `network_device` | C6 adapter in TCP enhanced mode: `ens:<ip>:<port>` |
 | `seed_mqtt_cfg: false` | Disable MQTT — not needed |
+| `sqlite_retention_days: 2` | Store 2 days of raw logs for debugging (15-20mb) |
 | `--accesslevel=*` | Full read/write access to all registers |
 | `--port=8888` | Raw TCP command port — this integration connects to this |
 | `--enabledefine` | Allows runtime register creation (needed for room humidity) |
